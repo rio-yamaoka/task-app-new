@@ -4,6 +4,8 @@ import { Pencil } from "lucide-react";
 import { Trash2 } from "lucide-react";
 import { Calendar } from "lucide-react";
 
+import Link from "next/link";
+
 const priorityMap = {
   high: "高",
   medium: "中",
@@ -114,18 +116,26 @@ export default function TaskItem({
                 {task.dueDate}
               </span>
             )}
-
-            {/* {task.dueDate && (
-              <p className="text-sm text-gray-500">期限: {task.dueDate}</p>
-            )} */}
-
-            {/* <p className="text-sm">優先度: {priorityMap[task.priority]}</p> */}
           </div>
         )}
       </div>
 
       {!isEditing && (
         <div className="flex items-center gap-2">
+          <Link
+            href={`/task?id=${task.id}`}
+            // href="/task"
+            onClick={(e) => e.stopPropagation()}
+            className="
+              text-blue-400
+              text-sm
+              transition
+              active:scale-90
+            "
+          >
+            詳細
+          </Link>
+
           <span
             className={`
               ${priorityStyle[task.priority]} 
@@ -159,13 +169,6 @@ export default function TaskItem({
           >
             <Trash2 size={16} strokeWidth={2.5} />
           </button>
-
-          {/* <button
-            onClick={() => setEditingTaskId(task.id)}
-            className="text-blue-400 text-sm"
-          >
-            編集
-          </button> */}
         </div>
       )}
     </li>
